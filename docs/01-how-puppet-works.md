@@ -96,18 +96,21 @@ Worth knowing, because it affects which packages and images you'll see reference
   (the same community behind many popular Forge modules, e.g. `puppet-nginx`).
   It is a drop-in replacement: same language, same commands (`puppet`, `facter`),
   same paths (`/etc/puppetlabs/...`), same modules. **OpenVox 8 ≈ Puppet 8.**
+- **Version 9** of both (Puppet Core 9 and OpenVox 9) came out in autumn 2026. It mostly
+  changes Ruby (to 4.0) and platform support; the language is essentially that of 8.
 - **r10k** has always been a separate open-source tool (Vox Pupuli maintains it) and works with both.
 - *Enterprise-only* things you may see mentioned and can ignore: **Code Manager** (PE's
   wrapper around r10k), the PE console, `pe_*` classes, and "Bolt"/"Relay" integrations with PE.
 
 This lab uses the `ghcr.io/openvoxproject/openvoxagent` image (OpenVox 8.x) and
-`ghcr.io/voxpupuli/r10k`.
+`ghcr.io/voxpupuli/r10k`. [Doc 8](08-versions-in-the-wild.md) adds Puppet 7.34, Puppet 8.10
+and OpenVox 9 side by side, because those are the versions you'll meet in real organisations.
 
 > **Version tip when reading old code:** Puppet 3 → 4 was a huge language change
 > (the "future parser" became the default: data types, iteration, `$facts`). Code with
 > `$::osfamily`, `hiera()`, `create_resources()`, `params.pp`, or `validate_string()` is
-> pre-Puppet 5 style. It often still works, but it's not how you'd write it today. See
-> [doc 7](07-conventions-and-reading-code.md#legacy-patterns-youll-meet).
+> older style. It often still works on Puppet 7, but `$::osfamily`-style facts fail on 8 by default. See
+> [doc 7](07-conventions-and-reading-code.md#legacy-patterns-youll-meet) and [doc 8](08-versions-in-the-wild.md).
 
 ## Try it
 

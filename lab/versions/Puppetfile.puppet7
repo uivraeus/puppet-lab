@@ -1,0 +1,12 @@
+# The same modules as control-repo/Puppetfile, but pinned to the newest
+# releases whose metadata.json still declares Puppet 7 support.
+# This is what a Puppetfile in a "stuck on Puppet 7" shop tends to look like:
+# frozen around late 2024 / early 2025.
+#
+# Used by:  lab/versions.sh 7 control-repo webserver --modules=puppet7
+forge 'https://forgeapi.puppet.com'
+
+mod 'puppetlabs-stdlib',  '9.7.0'    # 10.x requires Puppet >= 8
+mod 'puppetlabs-concat',  '9.1.0'    # 10.x requires Puppet >= 8
+mod 'puppet-nginx',       '7.0.1'    # 8.x declares only openvox >= 8.19
+mod 'puppetlabs-inifile', '6.2.0'    # 6.3+ requires Puppet >= 8

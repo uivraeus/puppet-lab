@@ -28,6 +28,7 @@ flowchart LR
   D4 --> D5["5. Roles & profiles<br/>control-repo/site-modules"]
   D5 --> D6["6. Control repo,<br/>Puppetfile & r10k"]
   D6 --> D7["7. Conventions &<br/>reading real code"]
+  D7 --> D8["8. Versions in the wild<br/>7 vs 8 vs 9"]
 ```
 
 | # | Doc | Hands-on |
@@ -39,6 +40,7 @@ flowchart LR
 | 5 | [Roles & profiles](docs/05-roles-and-profiles.md): the standard pattern, and where a change goes | [control-repo/site-modules](control-repo/site-modules/) |
 | 6 | [Control repo, Puppetfile & r10k](docs/06-control-repo-r10k.md): branches = environments, pinning, gotchas | [Puppetfile](control-repo/Puppetfile), `lab/r10k-deploy-demo.sh` |
 | 7 | [Conventions & reading real code](docs/07-conventions-and-reading-code.md): style, legacy patterns, common errors, cheat sheet | |
+| 8 | [Versions in the wild](docs/08-versions-in-the-wild.md): Puppet 7 / 8 / 9 and OpenVox, what breaks, how to tell which you're on | `lab/versions.sh`, [examples/legacy](examples/legacy/) |
 
 Each doc ends with exercises.
 
@@ -48,6 +50,7 @@ Each doc ends with exercises.
 .
 ├── docs/                    the guide (read in order)
 ├── examples/                standalone single-file manifests for language basics
+│   └── legacy/              Puppet 7-era code vs modern, for doc 8
 ├── control-repo/            a realistic, working control repo
 │   ├── Puppetfile           external modules + versions (r10k reads this)
 │   ├── environment.conf     modulepath
@@ -59,6 +62,7 @@ Each doc ends with exercises.
 │   │   └── profile/         profile::base, profile::webserver, profile::devtools
 │   └── modules/             (git-ignored) filled by lab/r10k.sh
 └── lab/                     Docker helper scripts
+    └── versions/            Dockerfile + Puppet 7-era Puppetfile for lab/versions.sh
 ```
 
 ## Lab scripts
@@ -70,6 +74,7 @@ Each doc ends with exercises.
 | `lab/shell.sh <node> [cmd]` | shell/command inside that node container |
 | `lab/puppet.sh <cmd...>` | any command in a throwaway OpenVox container with the repo at `/lab` (`puppet apply /lab/examples/...`, `facter`, `puppet describe`, `bash`) |
 | `lab/r10k-deploy-demo.sh` | simulates git branches → environments with `r10k deploy environment --modules` |
+| `lab/versions.sh <7\|8\|9\|all> <cmd>` | run a command on Puppet 7.34 / Puppet 8.10 / OpenVox 9.5 (images built from gems on first use); `... control-repo <role>` compiles the control repo on that version |
 | `lab/reset.sh` | delete all node containers |
 
 The three nodes the docs use: `web01.example.com` (webserver), `dev01.example.com` (devbox), `base01.example.com` (base).

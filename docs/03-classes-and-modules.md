@@ -144,7 +144,8 @@ Your **profiles** decide how to use them. See [doc 5](05-roles-and-profiles.md).
 
 ## metadata.json
 
-Every Forge module has one. The key parts:
+Every Forge module has one. The key parts (from `puppet-nginx` 8.4.0, see
+`control-repo/modules/nginx/metadata.json` after running `lab/r10k.sh`):
 
 ```json
 {
@@ -155,12 +156,15 @@ Every Forge module has one. The key parts:
     { "name": "puppetlabs/stdlib", "version_requirement": ">= 5.0.0 < 11.0.0" }
   ],
   "operatingsystem_support": [ ... ],
-  "requirements": [ { "name": "puppet", "version_requirement": ">= 7.0.0 < 9.0.0" } ]
+  "requirements": [ { "name": "openvox", "version_requirement": ">= 8.19.0 < 9.0.0" } ]
 }
 ```
 
-These dependencies matter when you write a Puppetfile. **r10k does not resolve them
-for you**, so you list each one yourself ([doc 6](06-control-repo-r10k.md)).
+- `dependencies` matter when you write a Puppetfile. **r10k does not resolve them
+  for you**, so you list each one yourself ([doc 6](06-control-repo-r10k.md)).
+- `requirements` says which Puppet/OpenVox versions the module supports. Older modules
+  say `"name": "puppet"`; Vox Pupuli modules now say `openvox`. It's a support promise,
+  and nothing enforces it ([doc 8](08-versions-in-the-wild.md#module-compatibility-the-slow-drift)).
 
 ## Reading a Forge module efficiently
 
