@@ -1,0 +1,27 @@
+---
+# Environment-level Hiera config (Hiera 5). Paths are relative to ./data
+version: 5
+
+defaults:
+  datadir: data
+  data_hash: yaml_data
+
+# Searched TOP to BOTTOM: the first (most specific) match wins for a simple
+# lookup. %{...} are interpolated from facts / trusted data at compile time.
+hierarchy:
+  - name: "Per-node overrides"
+    path: "nodes/%{trusted.certname}.yaml"
+
+  - name: "Per-role data"
+    path: "role/%{facts.role}.yaml"
+
+  # No data/virtual/*.yaml files exist yet: a level whose file is missing is
+  # simply skipped. (Try: lab/shell.sh <node> facter virtual — it may surprise you.)
+  - name: "Virtualisation platform (physical, kvm, vmware, hyperv ...)"
+    path: "virtual/%{facts.virtual}.yaml"
+
+  - name: "OS family (Debian, RedHat ...)"
+    path: "os/%{facts.os.family}.yaml"
+
+  - name: "Defaults for everyone"
+    path: "common.yaml"

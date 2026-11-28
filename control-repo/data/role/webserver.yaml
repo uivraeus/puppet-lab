@@ -1,0 +1,12 @@
+---
+profile::base::motd_message: "Web server — be careful, this serves production traffic!"
+
+profile::webserver::sites:
+  www:
+    port: 80
+    docroot: /var/www/www
+    title: "Hello from Puppet"
+  intranet:
+    port: 8080
+    docroot: /var/www/intranet
+    title: "Intranet (internal only)"

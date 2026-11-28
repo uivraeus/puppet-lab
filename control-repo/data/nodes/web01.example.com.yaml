@@ -1,0 +1,9 @@
+---
+# Highest priority level.
+#  - motd_message: plain "first" lookup -> this value wins over role/common.
+#  - app_settings: has `merge: deep` (see common.yaml lookup_options) -> only
+#    log_level changes; the other keys still come from common.yaml.
+profile::base::motd_message: "web01 — the special one"
+profile::base::app_settings:
+  main:
+    log_level: debug

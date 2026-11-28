@@ -1,0 +1,3 @@
+# Populated by r10k from the Puppetfile — never commit, never hand-edit.
+/modules/
+/.r10k/

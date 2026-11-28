@@ -1,0 +1,7 @@
+<%- | String $title, String $name | -%>
+<!doctype html>
+<html><head><title><%= $title %></title></head>
+<body>
+  <h1><%= $title %></h1>
+  <p>Site <code><%= $name %></code> on <%= $facts['networking']['hostname'] %>, managed by Puppet.</p>
+</body></html>

@@ -1,0 +1,6 @@
+---
+# Applies to Debian and Ubuntu (facts.os.family == "Debian").
+profile::base::packages:
+  - curl
+  - tree
+  - vim-tiny

@@ -1,0 +1,29 @@
+---
+# lookup_options tells Hiera HOW to combine values for a key found at several
+# levels. Default is "first" (most specific level wins, whole value replaced).
+# "deep" merges hashes recursively across all levels — so nodes/web01 can change
+# ONE setting without having to repeat the whole hash.
+lookup_options:
+  profile::base::app_settings:
+    merge: deep
+
+# Lowest-priority defaults. Keys are "<class>::<parameter>" which makes
+# Puppet bind them to class parameters automatically ("automatic parameter lookup").
+
+profile::base::packages:
+  - curl
+  - tree
+profile::base::motd_message: "Welcome to the Puppet lab"
+
+profile::base::admin_users:
+  ops:
+    comment: "Operations account"
+    groups: []
+
+profile::base::app_settings:
+  main:
+    log_level: info
+    workers: 2
+  database:
+    host: db.example.com
+    port: 5432

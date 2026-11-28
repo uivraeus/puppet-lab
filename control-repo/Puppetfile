@@ -1,0 +1,37 @@
+# Puppetfile — the "bill of materials" for external modules in this environment.
+# r10k (or g10k / librarian-puppet) reads this file and installs every module
+# listed here into ./modules  (the directory is git-ignored; never edit it by hand).
+#
+# Run:  ../lab/r10k.sh       (wraps: r10k puppetfile install --verbose)
+
+# Where to download Forge modules from (this is the default; shown for clarity).
+forge 'https://forgeapi.puppet.com'
+
+# ---------------------------------------------------------------------------
+# 1) Forge modules, pinned to an exact version  (the recommended style)
+#    Name format on the Forge is  <author>-<module>  (or <author>/<module>).
+#    r10k does NOT resolve dependencies — you must list them yourself.
+# ---------------------------------------------------------------------------
+mod 'puppetlabs-stdlib', '10.2.0'   # functions + data types almost every module needs
+mod 'puppetlabs-concat', '10.1.0'   # dependency of puppet-nginx
+mod 'puppet-nginx',      '8.4.0'    # "puppet" author = Vox Pupuli (community)
+
+# ---------------------------------------------------------------------------
+# 2) A module straight from git, pinned to a tag.
+#    Also valid:  :branch => 'main'  |  :commit => '<sha>'  |  :ref => 'anything'
+# ---------------------------------------------------------------------------
+mod 'inifile',
+  :git => 'https://github.com/puppetlabs/puppetlabs-inifile.git',
+  :tag => 'v6.6.1'
+
+# ---------------------------------------------------------------------------
+# Other forms you will meet in the wild (commented out):
+#
+# mod 'puppetlabs-apt', :latest          # floats to newest — avoid in production
+# mod 'puppetlabs-apt'                   # unpinned: installs latest ONCE, then never updates
+# mod 'mycompany-thing',
+#   :git    => 'git@git.example.com:puppet/thing.git',
+#   :branch => :control_branch,          # follow the control-repo branch name
+#   :default_branch => 'main'            # ...fallback if that branch doesn't exist
+# mod 'localstuff', :local => true       # "don't touch, it's committed in modules/"
+# ---------------------------------------------------------------------------

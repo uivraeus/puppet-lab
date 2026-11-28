@@ -1,0 +1,7 @@
+---
+profile::devtools::packages:
+  - git
+  - jq
+profile::devtools::developers:
+  - alice
+  - bob

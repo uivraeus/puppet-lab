@@ -1,0 +1,10 @@
+<%- | String $message, String $role | -%>
+################################################################
+#  <%= $message %>
+#
+#  Host : <%= $facts['networking']['fqdn'] %>
+#  OS   : <%= $facts['os']['name'] %> <%= $facts['os']['release']['full'] %>
+#  Role : <%= $role %>
+#
+#  This file is managed by Puppet. Local changes will be reverted.
+################################################################
