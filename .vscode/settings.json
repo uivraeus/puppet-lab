@@ -1,0 +1,8 @@
+{
+  // No Puppet language support is built into VS Code; Ruby's built-in
+  // grammar is a close enough fit for highlighting .pp manifests.
+  "files.associations": {
+    "*.pp": "ruby",
+    "Puppetfile": "ruby"
+  }
+}
