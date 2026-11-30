@@ -67,7 +67,7 @@ Two consequences people often miss:
 
 ## `puppet apply` vs agent/server
 
-You said you don't want to focus on infrastructure, and you don't need to. The
+This tutorial doesn't focus on infrastructure and the difference between an "apply" here and what happens in an actual scenario with agents and a server doesn't matter. The
 *code* is identical in both modes. Only the location of the compile step changes:
 
 ```mermaid
