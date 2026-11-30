@@ -18,7 +18,7 @@ Change something by hand in the container (`echo x > /etc/motd`), then run
 `lab/apply.sh web01.example.com webserver --noop` to see Puppet detect the drift.
 Run it without `--noop` to fix it.
 
-## Learning path
+## Better start - the learning path
 
 ```mermaid
 flowchart LR
