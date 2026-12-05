@@ -54,9 +54,16 @@ flowchart TD
   C --> F{"Should every machine<br/>of a kind get it?"}
   E --> F
   F -- "yes" --> G["include the profile from the <b>role</b>(s)"]
+  F -- "no, only some of them" --> I["they're a different kind of machine:<br/><b>new role</b> for that subset<br/>(e.g. role::dns next to role::infra)"]
   D --> H["done: run & verify"]
   G --> H
+  I --> H
 ```
+
+On the "no" branch you'll also see a second approach in real code: the profile is
+included in the role anyway, and a Hiera value switches it on or off per node
+(e.g. `profile::monitoring::enabled: false`). That's fine for small variations, but if
+nodes of one role differ in *what they are*, a separate role is clearer.
 
 Examples in this lab:
 
